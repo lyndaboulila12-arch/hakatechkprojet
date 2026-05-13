@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartPharma | {{ title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { background: #f8fafc; }
+      .page-transition { transition: all 0.25s ease-in-out; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+    <div class="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-cyan-50">
+      <header class="border-b border-slate-200 bg-white/90 backdrop-blur-sm sticky top-0 z-40 shadow-sm">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <div>
+            <p class="text-sm uppercase tracking-[0.2em] text-cyan-700">SmartPharma</p>
+            <h1 class="text-2xl font-semibold text-slate-900">Tableau de bord pharmaceutique</h1>
+          </div>
+          <nav class="flex items-center gap-3 text-sm font-medium text-slate-700">
+            <a href="{{ url_for('dashboard') }}" class="rounded-full px-4 py-2 hover:bg-slate-100">Dashboard</a>
+            <a href="{{ url_for('inventory') }}" class="rounded-full px-4 py-2 hover:bg-slate-100">Inventaire</a>
+            <a href="{{ url_for('alerts') }}" class="rounded-full px-4 py-2 hover:bg-slate-100">Alertes</a>
+            <a href="{{ url_for('sales') }}" class="rounded-full px-4 py-2 hover:bg-slate-100">Ventes</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-7xl px-6 py-8 page-transition">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="border-t border-slate-200 bg-white/80 py-4">
+        <div class="mx-auto max-w-7xl px-6 text-sm text-slate-500">SmartPharma &copy; 2026 - Gestion intelligente des médicaments.</div>
+      </footer>
+    </div>
+  </body>
+</html>

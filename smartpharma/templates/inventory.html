@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="space-y-6">
+  <div class="flex flex-col gap-4 rounded-3xl bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900">Inventaire</h2>
+      <p class="mt-2 text-sm text-slate-500">Gestion des lots et dates d'expiration.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="inline-flex items-center rounded-full bg-cyan-700 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-800">Retour au dashboard</a>
+  </div>
+
+  <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+    <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="px-6 py-4 font-semibold text-slate-900">Médicament</th>
+          <th class="px-6 py-4 font-semibold text-slate-900">Lot</th>
+          <th class="px-6 py-4 font-semibold text-slate-900">Quantité</th>
+          <th class="px-6 py-4 font-semibold text-slate-900">Expiration</th>
+          <th class="px-6 py-4 font-semibold text-slate-900">Prix</th>
+          <th class="px-6 py-4 font-semibold text-slate-900">Emplacement</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 bg-white">
+        {% for item in medications %}
+        <tr class="hover:bg-slate-50">
+          <td class="px-6 py-4 text-slate-700">{{ item.name }}</td>
+          <td class="px-6 py-4 text-slate-700">{{ item.batch_number }}</td>
+          <td class="px-6 py-4 text-slate-700">{{ item.quantity }}</td>
+          <td class="px-6 py-4 text-slate-700">{{ item.expiry_date.strftime('%d/%m/%Y') }}</td>
+          <td class="px-6 py-4 text-slate-700">€{{ '%.2f' | format(item.price) }}</td>
+          <td class="px-6 py-4 text-slate-700">{{ item.location or 'Stock central' }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="px-6 py-4 text-center text-sm text-slate-500">Aucun médicament trouvé.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

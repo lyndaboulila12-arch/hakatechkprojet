@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-3">
+  <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-sm uppercase tracking-[0.24em] text-cyan-700">Stock total</h2>
+    <p class="mt-4 text-4xl font-semibold text-slate-900">{{ stats.total_medications }}</p>
+    <p class="mt-2 text-sm text-slate-500">Médicaments uniques en stock</p>
+  </article>
+  <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-sm uppercase tracking-[0.24em] text-cyan-700">Alerte d'expiration</h2>
+    <p class="mt-4 text-4xl font-semibold text-slate-900">{{ stats.expiring_soon }}</p>
+    <p class="mt-2 text-sm text-slate-500">Médicaments proches de l'expiration</p>
+  </article>
+  <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-sm uppercase tracking-[0.24em] text-cyan-700">Ventes</h2>
+    <p class="mt-4 text-4xl font-semibold text-slate-900">{{ stats.total_sales }}</p>
+    <p class="mt-2 text-sm text-slate-500">Transactions réalisées aujourd'hui</p>
+  </article>
+</div>
+
+<div class="mt-8 grid gap-6 lg:grid-cols-2">
+  <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h3 class="text-xl font-semibold text-slate-900">Tendances</h3>
+    <p class="mt-3 text-sm leading-6 text-slate-600">Visualisez rapidement l'état actuel de votre pharmacie et identifiez les lots à surveiller.</p>
+    <div class="mt-6 space-y-4">
+      <div class="rounded-3xl bg-cyan-50 p-4">
+        <p class="text-sm text-slate-600">Nombre total de médicaments</p>
+        <p class="mt-2 text-3xl font-semibold text-cyan-700">{{ stats.total_medications }}</p>
+      </div>
+      <div class="rounded-3xl bg-amber-50 p-4">
+        <p class="text-sm text-slate-600">Ventes du jour</p>
+        <p class="mt-2 text-3xl font-semibold text-amber-700">{{ stats.total_sales }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h3 class="text-xl font-semibold text-slate-900">Alertes actives</h3>
+    <div class="mt-4 space-y-3">
+      {% if alerts %}
+        {% for alert in alerts %}
+          <div class="rounded-3xl border border-{{ 'amber' if alert.level == 'warning' else 'red' }}-200 bg-{{ 'amber' if alert.level == 'warning' else 'red' }}-50 p-4">
+            <p class="text-sm font-semibold text-slate-900">{{ alert.medication.name }} - {{ alert.medication.batch_number }}</p>
+            <p class="mt-2 text-sm text-slate-600">{{ alert.message }}</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-sm text-slate-500">Aucune alerte urgente pour le moment.</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}
